@@ -4,8 +4,11 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2510.22373-b31b1b.svg)](https://arxiv.org/abs/2510.22373)
 [![Model](https://img.shields.io/badge/🤗_HuggingFace-VisJudge_7B-ffc107.svg)](https://huggingface.co/xypkent/visjudge-7b)
+[![Dataset](https://img.shields.io/badge/🤗_Dataset-VisJudge--Bench-ffc107.svg)](https://huggingface.co/datasets/xypkent/VisJudge-Bench)
 
 ## 📰 News
+
+- **[2026-12]** 🤗 Browse and download all 3,090 expert-annotated samples on [Hugging Face](https://huggingface.co/datasets/xypkent/VisJudge-Bench).
 
 - **[2026-02]** 🎉 Our paper has been **accepted to ICLR 2026**!
 - **[2025-10]** 🤖 **VisJudge-7B** model released on [HuggingFace](https://huggingface.co/xypkent/visjudge-7b)
@@ -185,6 +188,18 @@ Our case studies reveal two common biases in model evaluation behaviors: **score
 **Overly Conservative:** Conversely, Gemini-2.5-Pro exhibits overly conservative bias. For a high-quality dashboard rated 4.17 by humans, Gemini-2.5-Pro gives a disproportionately low score of 2.94, focusing on a single data inconsistency while overlooking the chart's overall effectiveness. Similarly, for another chart (human rating: 3.56), it scores only 2.33 due to the use of dual Y-axes. VisJudge demonstrates more balanced evaluations (3.83 and 3.00, respectively).
 
 ## 📋 Data Format
+
+### Load from Hugging Face
+
+The `benchmark` split includes all 3,090 samples with embedded images, expert scores, and evaluation prompts.
+
+```python
+from datasets import load_dataset
+
+benchmark = load_dataset("xypkent/VisJudge-Bench", split="benchmark")
+```
+
+### GitHub files
 
 The dataset is stored in JSON format (`VisJudgeBench.json`), where each entry contains the following fields:
 
